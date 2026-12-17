@@ -4,6 +4,11 @@
   var nav = document.querySelector('nav.main');
   if (burger && nav) {
     var raf = 0;
+    var closeNav = function () {
+      nav.classList.remove('open');
+      nav.style.maxHeight = '';
+      burger.setAttribute('aria-expanded', 'false');
+    };
     var fitNav = function () {
       if (!nav.classList.contains('open')) return;
       var top = nav.getBoundingClientRect().top;
@@ -20,18 +25,30 @@
     });
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
-        nav.classList.remove('open');
-        nav.style.maxHeight = '';
-        burger.setAttribute('aria-expanded', 'false');
+        closeNav();
       });
     });
+    document.addEventListener('pointerdown', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(e.target) || burger.contains(e.target)) return;
+      closeNav();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(e.target) || burger.contains(e.target)) return;
+      closeNav();
+    });
+    var desktop = window.matchMedia('(min-width: 1280px)');
+    var onDesktop = function () {
+      if (desktop.matches) closeNav();
+    };
+    if (desktop.addEventListener) desktop.addEventListener('change', onDesktop);
+    else if (desktop.addListener) desktop.addListener(onDesktop);
     window.addEventListener('resize', queueFit);
     window.addEventListener('scroll', queueFit, { passive: true });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        nav.style.maxHeight = '';
-        burger.setAttribute('aria-expanded', 'false');
+        closeNav();
         burger.focus();
       }
     });
