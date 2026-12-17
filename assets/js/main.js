@@ -3,19 +3,34 @@
   var burger = document.querySelector('.burger');
   var nav = document.querySelector('nav.main');
   if (burger && nav) {
+    var raf = 0;
+    var fitNav = function () {
+      if (!nav.classList.contains('open')) return;
+      var top = nav.getBoundingClientRect().top;
+      nav.style.maxHeight = Math.max(120, window.innerHeight - top - 8) + 'px';
+    };
+    var queueFit = function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; fitNav(); });
+    };
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { fitNav(); } else { nav.style.maxHeight = ''; }
     });
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         nav.classList.remove('open');
+        nav.style.maxHeight = '';
         burger.setAttribute('aria-expanded', 'false');
       });
     });
+    window.addEventListener('resize', queueFit);
+    window.addEventListener('scroll', queueFit, { passive: true });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) {
         nav.classList.remove('open');
+        nav.style.maxHeight = '';
         burger.setAttribute('aria-expanded', 'false');
         burger.focus();
       }

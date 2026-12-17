@@ -13,9 +13,12 @@
   --radius:14px;
   --shadow:0 10px 30px rgba(22,35,46,.12);
   --max:1180px;
+  --header-max:1280px;
+  --header-h:67px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+@media (min-width:1280px){:root{--header-h:75px}}
 body{
   margin:0;
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -35,21 +38,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
 
 /* Header */
 .topbar{background:var(--graphite);color:#cfe0ee;font-size:14px}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;max-width:var(--header-max)}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}
 .topbar a:hover{color:#ffb27a}
 header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.header-in{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.header-in{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px;max-width:var(--header-max)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex-shrink:0}
-.logo-img{height:38px;width:auto;display:block}
-@media (max-width:760px){.logo-img{height:36px}}
+.logo-img{height:32px;width:auto;display:block}
 .gost-badge + .gost-badge{margin-top:12px}
 .gost-badge img.eadas-icon{width:120px;height:54px;flex-shrink:0;object-fit:contain;background:#ffffff;padding:6px;box-sizing:border-box}
 .cert-num{white-space:normal;overflow-wrap:anywhere}
 .cert-num-long{overflow-wrap:anywhere}
 nav.main{margin-left:auto}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
-nav.main a{display:block;padding:12px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:wrap}
+nav.main a{display:block;padding:12px 4px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 nav.main a:hover{background:#eef2f5;color:var(--accent-dark)}
 nav.main a.active{background:var(--graphite);color:#fff}
 .burger{display:none;margin-left:auto;background:var(--graphite);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:16px;cursor:pointer}
@@ -81,8 +83,7 @@ nav.main a.active{background:var(--graphite);color:#fff}
 .stat span{font-size:14px}
 
 /* Sections */
-main{padding:0 0 10px;scroll-margin-top:132px}
-section[id]{scroll-margin-top:132px}
+main{padding:0 0 10px}
 main:focus{outline:none}
 main > .wrap{padding-top:44px}
 section.block{margin-bottom:48px}
@@ -200,16 +201,17 @@ footer.site a:hover{color:#ffb27a}
   .partners{grid-template-columns:repeat(3,minmax(0,1fr))}
   .split{grid-template-columns:minmax(0,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1279px){
   .burger{display:block}
   .header-in{position:relative;flex-wrap:nowrap;gap:10px}
   .logo{flex:1 1 auto;min-width:0}
-  .logo-img{height:32px;max-width:100%;width:auto;object-fit:contain;object-position:left center}
+  .logo-img{max-width:100%;width:auto;object-fit:contain;object-position:left center}
   .burger{flex-shrink:0;padding:9px 13px;font-size:15px;white-space:nowrap}
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);margin-left:0}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;padding:10px 20px 16px}
+  nav.main.open{display:block;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  nav.main ul{flex-direction:column;gap:0;padding:10px 20px 16px}
   nav.main a{padding:12px;white-space:normal}
-  main,section[id]{scroll-margin-top:80px}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -224,10 +226,6 @@ footer.site a:hover{color:#ffb27a}
   .page-head h1{font-size:29px}
   .tbl td:first-child{width:auto}
   .tbl th,.tbl td{padding:11px 12px}
-  main,section[id]{scroll-margin-top:80px}
-}
-@media (max-width:420px){
-  main,section[id]{scroll-margin-top:126px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
