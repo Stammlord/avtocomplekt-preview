@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Раскрытая книга законов на фоне колонн государственного здания">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3f52"/><stop offset="1" stop-color="#16232e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- columns -->
+  <g fill="#43536b">
+    <rect x="120" y="110" width="34" height="250"/><rect x="105" y="92" width="64" height="18" rx="3"/><rect x="105" y="352" width="64" height="16" rx="3"/>
+    <rect x="230" y="110" width="34" height="250"/><rect x="215" y="92" width="64" height="18" rx="3"/><rect x="215" y="352" width="64" height="16" rx="3"/>
+    <rect x="536" y="110" width="34" height="250"/><rect x="521" y="92" width="64" height="18" rx="3"/><rect x="521" y="352" width="64" height="16" rx="3"/>
+    <rect x="646" y="110" width="34" height="250"/><rect x="631" y="92" width="64" height="18" rx="3"/><rect x="631" y="352" width="64" height="16" rx="3"/>
+  </g>
+  <rect x="80" y="368" width="640" height="22" rx="4" fill="#1d2c3a"/>
+  <!-- open book -->
+  <path d="M400 300 C340 262 260 256 190 272 V420 C260 404 340 410 400 446 C460 410 540 404 610 420 V272 C540 256 460 262 400 300 Z" fill="#f4ecd8"/>
+  <path d="M400 300 V446" stroke="#c9b48a" stroke-width="6"/>
+  <g stroke="#b7a67f" stroke-width="6" stroke-linecap="round">
+    <path d="M225 310 H365 M225 338 H365 M225 366 H365 M225 394 H365"/>
+    <path d="M435 310 H575 M435 338 H575 M435 366 H575 M435 394 H575"/>
+  </g>
+  <path d="M190 272 C260 256 340 262 400 300 C460 262 540 256 610 272 L610 292 C540 278 460 284 400 320 C340 284 260 278 190 292 Z" fill="#e86a17"/>
+  <!-- scales above -->
+  <g>
+    <circle cx="400" cy="150" r="10" fill="#f4a259"/>
+    <rect x="396" y="150" width="8" height="72" fill="#f4a259"/>
+    <path d="M320 168 H480" stroke="#f4a259" stroke-width="7" stroke-linecap="round"/>
+    <path d="M320 168 L296 214 M320 168 L344 214" stroke="#f4a259" stroke-width="4"/>
+    <path d="M480 168 L456 214 M480 168 L504 214" stroke="#f4a259" stroke-width="4"/>
+    <path d="M292 214 a28 16 0 0 0 56 0 Z" fill="#f4a259"/>
+    <path d="M452 214 a28 16 0 0 0 56 0 Z" fill="#f4a259"/>
+    <path d="M368 226 H432 L420 240 H380 Z" fill="#f4a259"/>
+  </g>
+</svg>

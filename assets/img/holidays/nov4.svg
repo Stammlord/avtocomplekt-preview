@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Люди держатся за руки на фоне заката — символ единства">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7c873"/><stop offset="0.6" stop-color="#e86a17"/><stop offset="1" stop-color="#9a4a16"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="400" cy="300" r="115" fill="#ffd98a"/>
+  <path d="M0 405 Q400 375 800 405 V500 H0 Z" fill="#22313e"/>
+  <!-- five figures holding hands -->
+  <g stroke="#16232e" stroke-width="13" stroke-linecap="round" fill="none">
+    <path d="M200 312 H232 M272 312 H304 M344 312 H376 M416 312 H448 M488 312 H520 M560 312 H592"/>
+  </g>
+  <g fill="#16232e">
+    <circle cx="180" cy="262" r="17"/><rect x="156" y="282" width="48" height="92" rx="20"/>
+    <circle cx="250" cy="250" r="17"/><rect x="226" y="270" width="48" height="104" rx="20"/>
+    <circle cx="320" cy="262" r="17"/><rect x="296" y="282" width="48" height="92" rx="20"/>
+    <circle cx="390" cy="250" r="17"/><rect x="366" y="270" width="48" height="104" rx="20"/>
+    <circle cx="460" cy="262" r="17"/><rect x="436" y="282" width="48" height="92" rx="20"/>
+    <circle cx="530" cy="250" r="17"/><rect x="506" y="270" width="48" height="104" rx="20"/>
+    <circle cx="600" cy="262" r="17"/><rect x="576" y="282" width="48" height="92" rx="20"/>
+  </g>
+  <path d="M0 462 Q400 440 800 462 V500 H0 Z" fill="#0d1620"/>
+</svg>

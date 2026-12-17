@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Вечный огонь и красные гвоздики в память о Победе">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22313e"/><stop offset="1" stop-color="#16232e"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e86a17"/><stop offset="0.55" stop-color="#f4a259"/><stop offset="1" stop-color="#ffd98a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="185" fill="#ffffff" opacity="0.05"/>
+  <circle cx="400" cy="250" r="130" fill="#ffffff" opacity="0.05"/>
+  <!-- eternal flame -->
+  <path d="M400 118 C440 180 452 220 438 262 C428 292 372 292 362 262 C350 224 362 178 400 118 Z" fill="url(#flame)"/>
+  <path d="M400 178 C424 214 430 240 420 264 C413 282 387 282 380 264 C371 240 378 210 400 178 Z" fill="#ffe9b8"/>
+  <!-- pedestal -->
+  <path d="M322 292 H478 L498 330 H302 Z" fill="#43536b"/>
+  <rect x="282" y="330" width="236" height="18" rx="4" fill="#2a3f52"/>
+  <rect x="252" y="348" width="296" height="26" rx="4" fill="#1d2c3a"/>
+  <!-- St. George ribbon -->
+  <g transform="rotate(-18 640 120)">
+    <rect x="560" y="96" width="190" height="34" rx="6" fill="#111111"/>
+    <rect x="585" y="96" width="18" height="34" fill="#e86a17"/>
+    <rect x="628" y="96" width="18" height="34" fill="#e86a17"/>
+    <rect x="671" y="96" width="18" height="34" fill="#e86a17"/>
+    <rect x="714" y="96" width="18" height="34" fill="#e86a17"/>
+  </g>
+  <!-- carnations -->
+  <g>
+    <circle cx="210" cy="418" r="26" fill="#c0392b"/><circle cx="245" cy="405" r="20" fill="#d64541"/><circle cx="178" cy="432" r="18" fill="#a93226"/>
+    <circle cx="590" cy="418" r="26" fill="#c0392b"/><circle cx="555" cy="405" r="20" fill="#d64541"/><circle cx="622" cy="432" r="18" fill="#a93226"/>
+    <circle cx="400" cy="428" r="22" fill="#c0392b"/>
+    <path d="M210 380 V418 M590 380 V418 M400 390 V428" stroke="#3e7a2e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <rect x="0" y="452" width="800" height="48" fill="#0d1620"/>
+</svg>
