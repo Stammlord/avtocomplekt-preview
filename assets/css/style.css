@@ -128,7 +128,10 @@ ul.check li::before{content:"✓";position:absolute;left:0;top:7px;width:22px;he
 /* Certificates */
 .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .cert{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cert > a{display:block;position:relative}
 .cert img{width:100%;height:300px;object-fit:cover;object-position:top;background:#e8edf1}
+.newtab-arrow{position:absolute;right:8px;bottom:8px;font-size:18px;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.7);opacity:.8;pointer-events:none}
+.newtab-arrow:hover{opacity:1}
 .product-photo{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(22,35,46,.05);display:flex;flex-direction:column}
 .product-photo img{width:100%;height:auto;display:block}
 .product-photo figcaption{color:var(--muted);font-size:14px;margin-top:auto;padding-top:10px;text-align:center}
