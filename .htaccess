@@ -1,0 +1,87 @@
+# Новый статический сайт ООО «Автокомплект» — Apache
+# Файл действует только если хостинг на Apache и разрешены .htaccess.
+# Для Nginx используйте правила из nginx-redirects.conf.example.txt
+
+RewriteEngine On
+Options -Indexes
+
+# Принудительные HTTPS и канонический www (канонические адреса в разметке — с www)
+# Один редирект на канонический хост, независимо от исходной схемы и Host.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.avtocomplekt-nn\.ru$ [NC]
+RewriteRule ^ https://www.avtocomplekt-nn.ru%{REQUEST_URI} [R=301,L]
+
+# Старые адреса Joomla 1.5 (index.php?option=com_content&...&id=NNN) -> новые страницы, 301
+RewriteCond %{QUERY_STRING} (^|&)id=164(&|$)
+RewriteRule ^index\.php$ /? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=258(&|$)
+RewriteRule ^index\.php$ /equipment.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=256(&|$)
+RewriteRule ^index\.php$ /certificates.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=265(&|$)
+RewriteRule ^index\.php$ /quality.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=269(&|$)
+RewriteRule ^index\.php$ /safety.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=259(&|$)
+RewriteRule ^index\.php$ /partners.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=285(&|$)
+RewriteRule ^index\.php$ /products.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=266(&|$)
+RewriteRule ^index\.php$ /contacts.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)(id=274|id=278|id=277|id=276)(&|$)
+RewriteRule ^index\.php$ /lean.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)(id=284|id=282|id=281|id=280)(&|$)
+RewriteRule ^index\.php$ /news.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=44(&|$)
+RewriteRule ^index\.php$ /news.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=60(&|$)
+RewriteRule ^index\.php$ /lean.html? [R=301,L]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^index\.php$ /? [R=301,L]
+# Прочие старые адреса Joomla (неизвестные id) -> главная
+RewriteRule ^index\.php$ /? [R=301,L]
+
+# Старые файлы изображений и PDF
+RewriteRule ^images/stories/Files/prod\.pdf$ /assets/docs/prod.pdf? [R=301,L]
+RewriteRule ^images/58139\.jpg$ /assets/img/certs/58139_2024.jpg? [R=301,L]
+RewriteRule ^images/switchboard\.jpg$ /assets/img/switchboard.jpg? [R=301,L]
+
+# Служебные папки проекта на сервер не загружаются; если загружены — запрещаем доступ
+RewriteRule ^docs(/|$) - [F,L]
+RewriteRule ^README\.md$ - [F,L]
+RewriteRule ^\.git(/|$) - [F,L]
+RewriteRule ^\.gitignore$ - [F,L]
+RewriteRule ^nginx-redirects\.conf\.example\.txt$ - [F,L]
+
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Кэширование статики (не обязательно, ускоряет повторные визиты)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/pdf "access plus 7 days"
+</IfModule>
+
+# Сжатие текстовых ресурсов (если модули включены на хостинге)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# Заголовки безопасности (сайт статичный, внешних ресурсов нет; unsafe-inline нужен только для style-атрибутов)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

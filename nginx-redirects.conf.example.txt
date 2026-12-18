@@ -1,0 +1,73 @@
+# Пример правил для Nginx. НЕ файл конфигурации как есть:
+# кусок нужно вставить внутрь server { ... } вашего сайта, а сам файл на сервер не загружать.
+# Правила ниже специально лежат внутри location = /index.php: для остальных адресов
+# (чистые URL вида /about.html) редиректы по id НЕ должны срабатывать.
+
+# Старые адреса Joomla 1.5 -> новые страницы, 301.
+# Знак ? в конце адреса отбрасывает старую query string (option=com_content&id=...).
+location = /index.php {
+    if ($args ~* "(^|&)id=164(&|$)") { return 301 /?; }
+    if ($args ~* "(^|&)id=258(&|$)") { return 301 /equipment.html?; }
+    if ($args ~* "(^|&)id=256(&|$)") { return 301 /certificates.html?; }
+    if ($args ~* "(^|&)id=265(&|$)") { return 301 /quality.html?; }
+    if ($args ~* "(^|&)id=269(&|$)") { return 301 /safety.html?; }
+    if ($args ~* "(^|&)id=259(&|$)") { return 301 /partners.html?; }
+    if ($args ~* "(^|&)id=285(&|$)") { return 301 /products.html?; }
+    if ($args ~* "(^|&)id=266(&|$)") { return 301 /contacts.html?; }
+    if ($args ~* "(^|&)(id=274|id=278|id=277|id=276)(&|$)") { return 301 /lean.html?; }
+    if ($args ~* "(^|&)(id=284|id=282|id=281|id=280)(&|$)") { return 301 /news.html?; }
+    if ($args ~* "(^|&)id=44(&|$)") { return 301 /news.html?; }
+    if ($args ~* "(^|&)id=60(&|$)") { return 301 /lean.html?; }
+    # Прочие старые адреса Joomla (неизвестные id, пустой запрос) -> главная
+    return 301 /?;
+}
+
+# Старые файлы изображений и PDF
+location = /images/stories/Files/prod.pdf { return 301 /assets/docs/prod.pdf?; }
+location = /images/58139.jpg { return 301 /assets/img/certs/58139_2024.jpg?; }
+location = /images/switchboard.jpg { return 301 /assets/img/switchboard.jpg?; }
+
+# Служебные файлы проекта на сервер не загружаются; если загружены — запрещаем доступ
+location ^~ /docs/ { return 404; }
+location ^~ /.git/ { return 404; }
+location = /README.md { return 404; }
+location = /.gitignore { return 404; }
+location = /nginx-redirects.conf.example.txt { return 404; }
+
+# Ошибка 404 -> своя страница (в блоке server)
+error_page 404 /404.html;
+
+# Корень сайта: папка с файлами этого проекта, индекс index.html.
+# В блоке server дополнительно нужны:
+#   index index.html;
+#   # HTTPS (Let's Encrypt / certbot) настраивается хостером или командой:
+#   # certbot --nginx -d avtocomplekt-nn.ru -d www.avtocomplekt-nn.ru
+#   # Редирект без www -> www и http -> https отдельным сервером, например:
+#   # server {
+#   #   listen 80;
+#   #   server_name avtocomplekt-nn.ru www.avtocomplekt-nn.ru;
+#   #   return 301 https://www.avtocomplekt-nn.ru$request_uri;
+#   # }
+#   # server {
+#   #   listen 443 ssl;
+#   #   server_name avtocomplekt-nn.ru;
+#   #   return 301 https://www.avtocomplekt-nn.ru$request_uri;
+#   # }
+
+# Заголовки безопасности (в блоке server; always — чтобы попадали и на 404)
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" always;
+add_header Strict-Transport-Security "max-age=31536000" always;
+
+# Сжатие (в блоке server или http)
+gzip on;
+gzip_min_length 1024;
+gzip_types text/css application/javascript text/javascript image/svg+xml application/xml text/plain;
+
+# Кэш статики (7 дней CSS/JS/PDF, 30 дней картинки).
+# Имена файлов версионируются в HTML через ?v=..., поэтому кэш можно держать долго.
+location ~* \.(css|js|pdf)$ { expires 7d; }
+location ~* \.(jpg|jpeg|png|svg|ico)$ { expires 30d; }
