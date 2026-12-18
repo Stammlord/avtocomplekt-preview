@@ -15,6 +15,7 @@
   --max:1180px;
   --header-max:1280px;
   --header-h:67px;
+  --focus-ring:var(--accent-dark);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
@@ -30,7 +31,8 @@ body{
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent-dark)}
 a:hover{color:var(--graphite)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.topbar,.hero,.page-head,.stats,.cta,footer.site,.skip-link{--focus-ring:#fff}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--graphite);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:0;color:#fff}
@@ -41,6 +43,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent-dark);outlin
 .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;max-width:var(--header-max)}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}
 .topbar a:hover{color:#ffb27a}
+.topbar a{position:relative}
+.topbar a::after{content:"";position:absolute;left:-4px;right:-4px;top:-3px;bottom:-3px}
 header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .header-in{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px;max-width:var(--header-max)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex-shrink:0}
@@ -160,6 +164,8 @@ ul.check li::before{content:"✓";position:absolute;left:0;top:7px;width:22px;he
 .page-head p{margin:0;color:#c8d9e8;max-width:760px}
 .breadcrumbs{font-size:14px;color:#9fb6c9;margin-bottom:12px}
 .breadcrumbs a{color:#ffb27a;text-decoration:none}
+.breadcrumbs a{position:relative}
+.breadcrumbs a::after{content:"";position:absolute;left:-4px;right:-4px;top:-3px;bottom:-3px}
 .breadcrumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .breadcrumbs li+li::before{content:"/";margin-right:8px}
 .prose{max-width:900px}
