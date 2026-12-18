@@ -1,0 +1,6 @@
+# OS junk only — project content is versioned
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak

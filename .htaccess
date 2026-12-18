@@ -49,7 +49,6 @@ RewriteRule ^images/switchboard\.jpg$ /assets/img/switchboard.jpg? [R=301,L]
 # Служебные папки проекта на сервер не загружаются; если загружены — запрещаем доступ
 RewriteRule ^docs(/|$) - [F,L]
 RewriteRule ^README\.md$ - [F,L]
-RewriteRule ^\.git(/|$) - [F,L]
 RewriteRule ^\.gitignore$ - [F,L]
 RewriteRule ^nginx-redirects\.conf\.example\.txt$ - [F,L]
 
@@ -61,19 +60,10 @@ DirectoryIndex index.html
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
-  ExpiresByType text/javascript "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType application/pdf "access plus 7 days"
-</IfModule>
-
-# Сжатие текстовых ресурсов (если модули включены на хостинге)
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
-</IfModule>
-<IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
 </IfModule>
 
 # Заголовки безопасности (сайт статичный, внешних ресурсов нет; unsafe-inline нужен только для style-атрибутов)
