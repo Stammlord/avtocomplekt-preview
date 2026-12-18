@@ -118,6 +118,8 @@ ul.check li::before{content:"✓";position:absolute;left:0;top:7px;width:22px;he
 .tbl th{background:var(--graphite);color:#fff;font-size:15px}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td:first-child{font-weight:700;width:32%}
+.tbl tbody th{background:none;color:inherit;font-size:inherit;width:32%}
+.tbl tbody tr:last-child th{border-bottom:0}
 
 /* Certificates */
 .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -224,7 +226,7 @@ footer.site a:hover{color:#ffb27a}
   .partners{grid-template-columns:1fr 1fr}
   .footer-grid{grid-template-columns:1fr}
   .page-head h1{font-size:29px}
-  .tbl td:first-child{width:auto}
+  .tbl td:first-child,.tbl tbody th{width:auto}
   .tbl th,.tbl td{padding:11px 12px}
 }
 @media (prefers-reduced-motion:reduce){
